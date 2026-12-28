@@ -1,0 +1,12 @@
+/target/
+*.class
+*.jfr
+jcstress-results-*
+results/
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+.DS_Store
