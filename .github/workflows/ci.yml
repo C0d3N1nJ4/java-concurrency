@@ -1,0 +1,48 @@
+name: Java CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: java-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+      - name: Stable examples and tests
+        run: ./mvnw -B -ntp clean verify
+      - name: Run every stable demo
+        run: |
+          for f in $(find src/main/java -name '*.java' -type f); do
+            class="${f#src/main/java/}"
+            class="${class%.java}"
+            java -cp target/classes "${class//\//.}"
+          done
+      - name: Structured concurrency preview
+        run: ./mvnw -B -ntp -Ppreview clean verify
+      - name: Run preview example
+        run: java --enable-preview -cp target/classes com.naiomi.concurrency.structured.StructuredConcurrencyExample
+      - name: Package benchmark harness
+        run: ./mvnw -B -ntp -Pbenchmarks clean package -DskipTests
+      - name: Discover benchmarks
+        run: java -jar target/benchmarks.jar -l
+      - name: Package stress harness
+        run: ./mvnw -B -ntp -Pstress clean package -DskipTests
+      - name: Discover stress tests
+        run: java -jar target/jcstress.jar -l true
