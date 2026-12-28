@@ -30,7 +30,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.14.1</version>
+                <version>3.16.0</version>
                 <configuration>
                     <showWarnings>true</showWarnings>
                     <compilerArgs><arg>-Xlint:all</arg></compilerArgs>
@@ -39,7 +39,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
-                <version>3.5.4</version>
+                <version>3.7.0</version>
                 <configuration>
                     <useModulePath>false</useModulePath>
                     <argLine>${preview.args}</argLine>
@@ -50,7 +50,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-enforcer-plugin</artifactId>
-                <version>3.6.2</version>
+                <version>3.8.0</version>
                 <executions>
                     <execution><id>toolchain</id><goals><goal>enforce</goal></goals></execution>
                 </executions>
@@ -89,7 +89,7 @@
                     <plugin>
                         <groupId>org.codehaus.mojo</groupId>
                         <artifactId>build-helper-maven-plugin</artifactId>
-                        <version>3.6.1</version>
+                        <version>3.9.0</version>
                         <executions>
                             <execution>
                                 <id>preview-source</id><phase>generate-sources</phase>
@@ -122,7 +122,7 @@
                 <plugins>
                     <plugin>
                         <groupId>org.codehaus.mojo</groupId><artifactId>build-helper-maven-plugin</artifactId>
-                        <version>3.6.1</version>
+                        <version>3.9.0</version>
                         <executions><execution>
                             <id>benchmark-source</id><phase>generate-sources</phase>
                             <goals><goal>add-source</goal></goals>
@@ -140,7 +140,7 @@
                     </plugin>
                     <plugin>
                         <groupId>org.apache.maven.plugins</groupId><artifactId>maven-shade-plugin</artifactId>
-                        <version>3.6.0</version>
+                        <version>3.6.2</version>
                         <executions><execution><phase>package</phase><goals><goal>shade</goal></goals>
                             <configuration>
                                 <finalName>benchmarks</finalName>
@@ -177,7 +177,7 @@
                 <plugins>
                     <plugin>
                         <groupId>org.codehaus.mojo</groupId><artifactId>build-helper-maven-plugin</artifactId>
-                        <version>3.6.1</version>
+                        <version>3.9.0</version>
                         <executions><execution>
                             <id>stress-source</id><phase>generate-sources</phase>
                             <goals><goal>add-source</goal></goals>
@@ -195,7 +195,7 @@
                     </plugin>
                     <plugin>
                         <groupId>org.apache.maven.plugins</groupId><artifactId>maven-shade-plugin</artifactId>
-                        <version>3.6.0</version>
+                        <version>3.6.2</version>
                         <executions><execution><phase>package</phase><goals><goal>shade</goal></goals>
                             <configuration>
                                 <finalName>jcstress</finalName>
